@@ -175,11 +175,19 @@ p{margin:0 0 1em}
 .merits li:nth-child(2){transition-delay:.08s}.merits li:nth-child(3){transition-delay:.16s}.merits li:nth-child(4){transition-delay:.24s}
 @media (min-width:720px){.merits ul{grid-template-columns:1fr 1fr}}
 
-/* 書店の方へ（書店イン書店） */
-.inbook{margin:26px 0 0;padding:18px 20px 8px;border:1.2px solid var(--ink);border-radius:22px 30px 20px 28px/28px 20px 30px 22px;background:#FBF6CF}
-.inbook-label{display:inline-block;margin:0 0 6px;font-family:var(--mono);font-size:11px;color:var(--sub)}
-.inbook h3{margin-bottom:10px}
+/* 書店の方へ（書店イン書店）：影つきのカードと、本がポケットに集まる絵 */
+.inbook{position:relative;margin:34px 4px 0 0;padding:20px 20px 8px;border:1.6px solid var(--ink);border-radius:22px 30px 20px 28px/28px 20px 30px 22px;background:#FBF6CF;box-shadow:7px 7px 0 var(--ink)}
+.inbook-label{margin:0 0 4px;font-size:15px;font-weight:900}
+.inbook h3{margin:6px 0 12px;font-size:18px;line-height:1.55}
+.ib-q{white-space:nowrap}
 .inbook p{font-size:14px}
+.ib-art{display:block;width:100%;max-width:300px;height:auto;margin:6px 0 4px;overflow:visible;cursor:pointer}
+.ib-b{transform-box:fill-box;transform-origin:50% 100%;transform:translate(var(--fx),var(--fy)) rotate(var(--fr));opacity:0;transition:transform 1s cubic-bezier(.3,1.35,.5,1) var(--d),opacity .3s var(--d)}
+.inbook.in .ib-b{transform:none;opacity:1}
+.ib-pocket{transform-box:fill-box;transform-origin:50% 100%}
+.inbook.in .ib-pocket{animation:ibPop .5s ease 1.5s}
+@keyframes ibPop{40%{transform:scale(1.08,.94)}70%{transform:scale(.97,1.03)}}
+@media (prefers-reduced-motion:reduce){.ib-b{transform:none;opacity:1;transition:none}.inbook.in .ib-pocket{animation:none}}
 
 /* 特徴 */
 .features{list-style:none;margin:24px 0 0;padding:0;counter-reset:f}
@@ -517,10 +525,23 @@ footer img{height:16px;width:auto}
     </ul>
   </div>
   <div class="inbook rv">
-    <p class="inbook-label">書店の方へ</p>
-    <h3>「書店イン書店」という形も</h3>
-    <p>ポケット型書店は、書店の中にもう一つの小さな書店を組み込む、「書店イン書店」の形でもできると考えています。たとえば、新刊書店に古本の棚を、古書店に新刊の棚を。今の品揃えと重ならず、補い合える棚にできれば、これまでとは違うお客さんにも足を運んでもらえるかもしれません。</p>
-    <p>同じ本屋として、お客さんに来ていただく工夫を一緒に考えられたら、とてもうれしいです。</p>
+    <p class="inbook-label"><span class="hl y">書店の方へ</span></p>
+    <svg class="ib-art" viewBox="0 0 260 120" aria-hidden="true">
+      <g fill="none" stroke="#111" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M20 20 h220 v92 h-220 Z" fill="#fff"/>
+        <path d="M20 51 h220 M20 82 h220 M130 20 v92"/>
+        <g fill="#c9a27e" stroke-width="1"><rect x="26" y="33" width="7" height="18"/><rect x="35" y="30" width="6" height="21"/><rect x="43" y="35" width="8" height="16"/><rect x="53" y="31" width="6" height="20"/><rect x="61" y="34" width="7" height="17"/><rect x="26" y="64" width="6" height="18"/><rect x="34" y="62" width="8" height="20"/><rect x="44" y="66" width="6" height="16"/><rect x="26" y="95" width="7" height="17"/><rect x="35" y="93" width="6" height="19"/><rect x="43" y="96" width="8" height="16"/><rect x="53" y="94" width="6" height="18"/><rect x="138" y="33" width="7" height="18"/><rect x="147" y="31" width="6" height="20"/><rect x="155" y="35" width="8" height="16"/><rect x="138" y="94" width="6" height="18"/><rect x="146" y="96" width="8" height="16"/></g>
+        <rect class="ib-b" style="--fx:-150px;--fy:-60px;--fr:-40deg;--d:.2s" x="172" y="40" width="9" height="30" rx="2" fill="#1F6E78"/>
+        <rect class="ib-b" style="--fx:120px;--fy:-80px;--fr:50deg;--d:.35s" x="183" y="46" width="8" height="24" rx="2" fill="#F5A64F"/>
+        <rect class="ib-b" style="--fx:-90px;--fy:-110px;--fr:-25deg;--d:.5s" x="193" y="36" width="10" height="34" rx="2" fill="#fff"/>
+        <rect class="ib-b" style="--fx:140px;--fy:-40px;--fr:35deg;--d:.65s" x="205" y="44" width="8" height="26" rx="2" fill="#7ACB53"/>
+        <rect class="ib-b" style="--fx:60px;--fy:-120px;--fr:-60deg;--d:.8s" x="215" y="48" width="7" height="22" rx="2" fill="#8FCBC8"/>
+        <g class="ib-pocket"><path d="M164 58 h66 v14 q0 18 -18 18 h-30 q-18 0 -18 -18 Z" fill="#F2E14A"/><path d="M169 62 h56 v10 q0 14 -14 14 h-28 q-14 0 -14 -14 Z" stroke-dasharray="3 3" stroke-width="0.9"/></g>
+      </g>
+    </svg>
+    <h3><span class="ib-q">「書店イン書店」</span>で、品揃えと仲間をひとつ加える</h3>
+    <p>ポケット型書店は、書店の中にもう一つの小さな書店を組み込む、「書店イン書店」の形でもできると考えています。たとえば、新刊書店に古本の棚を、古書店に新刊の棚を入れるなど、今の品揃えと重ならず、補い合える棚にできれば、これまでとは違うお客さんにも足を運んでもらえるのではと思っています。</p>
+    <p>差し支えないようでしたら、本を売るだけではなく、広報や集客、イベントの開催などにもご協力させていただければと思います。</p>
   </div>
 </section>
 
@@ -931,6 +952,9 @@ footer img{height:16px;width:auto}
 
   /* 模式図のポケットを左から順に差し込む */
   document.querySelectorAll('.schema .pk').forEach(function(g,i){g.style.transitionDelay=(0.25+i*0.35)+'s'});
+
+  /* 書店イン書店の絵：押すと、もう一度本が集まる */
+  document.querySelectorAll('.ib-art').forEach(function(a){a.addEventListener('click',function(){var c=a.closest('.inbook');c.classList.remove('in');void c.offsetWidth;setTimeout(function(){c.classList.add('in')},60)})});
 
   /* 触れると裏返るカード（タップ・キーボード用） */
   document.querySelectorAll('.flip').forEach(function(b){
